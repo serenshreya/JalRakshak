@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import { APP_ROUTES } from './config/routes';
 import { AppProvider } from './context/AppContext';
 import { AppLayout } from './layouts/AppLayout';
+import { AdminPage } from './pages/AdminPage';
 import { AlertsPage } from './pages/AlertsPage';
 import { BuildAndCostPage } from './pages/BuildAndCostPage';
 import { BusinessPage } from './pages/BusinessPage';
@@ -52,6 +53,7 @@ export function App() {
             else if (route.path === '/faq') element = <FaqPage />;
             else if (route.path === '/glossary') element = <GlossaryPage />;
             else if (route.path === '/references') element = <ReferencesPage />;
+            else if (route.path === '/admin') element = <AdminPage />;
             else if (route.path === '/login') element = <LoginPage />;
 
             return <Route key={route.path} path={route.path} element={element} />;
