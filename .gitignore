@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Vite / cache
+.vite/
+*.tsbuildinfo
+
+# Environment & Secrets (NEVER commit .env or device secrets)
+.env
+.env.local
+.env.*.local
+firmware/include/secrets.h
+
+# Python / uv / FastAPI
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.db
+*.sqlite
+*.sqlite3
+backend/backups/
+
+# PlatformIO / Embedded
+.pio/
+
+# Testing / Reports
+playwright-report/
+test-results/
+lighthouse-reports/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
