@@ -6,6 +6,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.analysis.classifier import ensure_default_baselines
+from app.collectors.service import collect_dataset
 from app.auth.security import (
     SESSION_COOKIE_NAME,
     create_user_session,
@@ -454,6 +455,37 @@ def list_datasets(db: Session = Depends(get_db)):
         }
         for ds in rows
     ]
+
+
+@router.post("/api/admin/datasets/{dataset_name}/toggle")
+def toggle_dataset_source(
+    dataset_name: str,
+    request: Request,
+    user: User = Depends(require_roles("admin")),
+    db: Session = Depends(get_db),
+):
+    ds = db.query(Dataset).filter(Dataset.name == dataset_name).first()
+    if not ds:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Dataset not found")
+    ds.status = "disabled" if ds.status != "disabled" else "enabled"
+    db.commit()
+    record_audit(
+        db,
+        user_id=user.id,
+        action=f"DATASET_{ds.status.upper()}",
+        target=dataset_name,
+        ip_address=_client_ip(request),
+    )
+    return {"name": ds.name, "status": ds.status}
+
+
+@router.post("/api/admin/datasets/{dataset_name}/refresh")
+def refresh_dataset_source(
+    dataset_name: str,
+    _user: User = Depends(require_roles("admin", "operator")),
+    db: Session = Depends(get_db),
+):
+    return collect_dataset(db, dataset_name)
 
 
 @router.get("/api/experiments")

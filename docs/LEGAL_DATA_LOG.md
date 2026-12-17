@@ -1,0 +1,14 @@
+# Legal Data Provenance & Review Log
+
+Every automated collector in `backend/app/collectors/service.py` enforces an explicit SSRF domain allow-list, identifying `User-Agent`, TTL caching, SHA-256 content hashes, and automatic kill-switch disabling for unreviewed or disallowed sources.
+
+| Source Key                     | Reviewed On | Robots / Terms Finding                                                 | Decision                           | Reason                                                                                           |
+| :----------------------------- | :---------- | :--------------------------------------------------------------------- | :--------------------------------- | :----------------------------------------------------------------------------------------------- |
+| `open_meteo_vadodara`          | 2026-12-18  | Free non-commercial API under CC BY 4.0; commercial requires paid tier | **enabled** (API-only)             | Legal for non-commercial expo/academic site with `"Weather data by Open-Meteo.com"` attribution. |
+| `osm_overpass_vadodara_drains` | 2026-12-18  | ODbL with attribution; strict server rate etiquette                    | **enabled** (server-cached)        | Legal with `"(c) OpenStreetMap contributors"`; cached server-side to protect Overpass servers.   |
+| `nasa_power_vadodara`          | 2026-12-18  | NASA Open Data Policy; open access with acknowledgement                | **enabled** (API-only)             | Permitted for rainfall context with attribution.                                                 |
+| `openalex_drainage_literature` | 2026-12-18  | CC0 data; API key required in 2026                                     | **disabled** (until API key set)   | Avoids anonymous rate-limit issues.                                                              |
+| `imd_public_bulletins`         | 2026-12-18  | Undertaking restricts electronic redistribution                        | **link_only** (collector disabled) | Complies with redistribution terms; link out to `mausam.imd.gov.in`.                             |
+| `bhuvan_nrsc`                  | 2026-12-18  | Single-user non-transferable EO licence                                | **link_only** (no collector)       | Prevents unauthorized redistribution.                                                            |
+| `india_wris_layers`            | 2026-12-18  | Terms not yet reviewed                                                 | **disabled** (auto-disabled)       | Safety rule: unreviewed sources never run.                                                       |
+| `news_sites` (TOI Vadodara)    | 2026-12-18  | Copyrighted article text                                               | **link_only**                      | Store headline, date, outlet, link, and original 1-sentence summary only.                        |
