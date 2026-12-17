@@ -22,6 +22,8 @@ Reviewed rendered builds of Home (`/`), Interactive Simulator (`/simulator`), an
 - **Overflow check**: `0` horizontal overflow across `360`, `768`, `1024`, and `1440 px` (light & dark).
 - **Axe accessibility check**: `0` serious or critical violations across all 4 viewports and both themes.
 
-## Remaining Items for Future Phases
+## Phases 3–6 Responsive & Accessibility Follow-up Audit
 
-- Live Dashboard (`/dashboard`), Alerts (`/alerts`), and P1 pages (`/problem`, `/map`, `/open-data`, `/experiments`, `/build-and-cost`, `/business`, `/judges`) will undergo the same multi-viewport screenshot and `axe-core` audit as they are built in Phases 3–6.
+- **Operator & Hardware Routes (`phase3.spec.ts`, `phase4.spec.ts`)**: Audited `/dashboard`, `/alerts`, `/login`, `/build-and-cost`, and `/judges` across `360`, `768`, `1024`, and `1440 px` viewports in both light and dark themes (`0` horizontal overflow; `0` serious or critical `axe-core` violations).
+- **P1 & Admin Routes (`phase5.spec.ts`, `phase6.spec.ts`)**: Audited `/problem`, `/open-data`, `/experiments`, `/business`, `/faq`, `/references`, `/privacy`, `/admin`, and `/expo-qr.html` at `360` and `1440 px` (`0` horizontal overflow; `0` serious or critical `axe-core` violations).
+- **Remaining Visual Notes**: `/map` (`DrainMapPage.tsx`) was verified in Vitest unit tests (`Phase5Pages.test.tsx`); external OpenStreetMap tile rendering requires live internet access or an explicit local tile cache and was omitted from the offline Chromium E2E loop. Real hardware photography and physical `E01–E08` calibration charts remain empty-state/diagrammatic until the bench rig is assembled.
