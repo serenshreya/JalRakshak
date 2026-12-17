@@ -1,0 +1,101 @@
+[
+  {
+    "tick": 0,
+    "phase": "Normal baseline",
+    "upstream_cm": 2.0,
+    "downstream_cm": 1.8,
+    "tank_cm": 4.2,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": false,
+    "recovery_time_s": 3.5
+  },
+  {
+    "tick": 2,
+    "phase": "Normal baseline",
+    "upstream_cm": 2.1,
+    "downstream_cm": 1.9,
+    "tank_cm": 4.3,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": false,
+    "recovery_time_s": 3.5
+  },
+  {
+    "tick": 4,
+    "phase": "Heavy rainfall onset",
+    "upstream_cm": 5.4,
+    "downstream_cm": 4.8,
+    "tank_cm": 4.8,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": false,
+    "recovery_time_s": 3.6
+  },
+  {
+    "tick": 6,
+    "phase": "Heavy rainfall peak (clear)",
+    "upstream_cm": 8.4,
+    "downstream_cm": 7.0,
+    "tank_cm": 5.5,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": false,
+    "recovery_time_s": 3.7
+  },
+  {
+    "tick": 8,
+    "phase": "Debris inserted (65% pipe clog)",
+    "upstream_cm": 8.9,
+    "downstream_cm": 4.1,
+    "tank_cm": 5.3,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": false,
+    "recovery_time_s": null
+  },
+  {
+    "tick": 10,
+    "phase": "AHDM 100 ml pulse triggered",
+    "upstream_cm": 9.9,
+    "downstream_cm": 3.9,
+    "tank_cm": 5.1,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": true,
+    "recovery_time_s": 14.4
+  },
+  {
+    "tick": 12,
+    "phase": "Slow recovery -> Blockage flagged",
+    "upstream_cm": 9.7,
+    "downstream_cm": 3.6,
+    "tank_cm": 5.0,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": false,
+    "recovery_time_s": 14.4
+  },
+  {
+    "tick": 14,
+    "phase": "Debris removed -> Recovery",
+    "upstream_cm": 5.2,
+    "downstream_cm": 4.4,
+    "tank_cm": 5.3,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": false,
+    "recovery_time_s": 3.8
+  },
+  {
+    "tick": 16,
+    "phase": "Returned to clear normal",
+    "upstream_cm": 2.3,
+    "downstream_cm": 2.0,
+    "tank_cm": 4.5,
+    "road_wet": false,
+    "pump_state": true,
+    "servo_state": false,
+    "recovery_time_s": 3.5
+  }
+]
