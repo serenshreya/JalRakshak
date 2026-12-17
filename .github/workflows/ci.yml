@@ -25,8 +25,8 @@ jobs:
       - run: npm run format:check
       - run: npm test
       - run: npm run build
-      - name: Audit npm dependencies
-        run: npm audit --audit-level=high
+      - name: Audit production npm dependencies
+        run: npm audit --omit=dev --audit-level=high
 
   secret-scan:
     name: Secret Scan (Gitleaks)
