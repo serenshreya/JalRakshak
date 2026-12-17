@@ -1,0 +1,37 @@
+{
+  "brandMode": "umbrella_module_a",
+  "siteName": "Aarogya Niriksha",
+  "shortName": "Aarogya Niriksha",
+  "siteDescription": "Environmental and public-health diagnostics platform hosting JalRakshak, an active hydraulic stormwater drainage monitoring module.",
+  "moduleName": "JalRakshak",
+  "moduleTagline": "Detect before disaster.",
+  "moduleDescription": "Intelligent self-diagnosing stormwater drainage monitoring using multi-point water-level sensing and an active hydraulic diagnostic mechanism.",
+  "titlePattern": "{pageTitle} | Aarogya Niriksha",
+  "themeColorLight": "#01294A",
+  "themeColorDark": "#081420",
+  "backgroundColorLight": "#F6F4EF",
+  "backgroundColorDark": "#0B1622",
+  "colors": {
+    "navy": "#01294A",
+    "teal": "#01857A",
+    "ink": "#12202F",
+    "paper": "#F6F4EF",
+    "surface": "#FFFFFF",
+    "waterBlue": "#2E7BA6",
+    "amber": "#C76A00",
+    "red": "#B42318",
+    "green": "#1E7F4F"
+  },
+  "logos": {
+    "lightLockup": "/brand/logo-lockup-light.png",
+    "darkLockup": "/brand/logo-lockup-dark.png",
+    "iconMark": "/brand/icon-mark.svg",
+    "monochromeNavy": "/brand/icon-mark-navy.svg",
+    "monochromeWhite": "/brand/icon-mark-white.svg",
+    "ogImage": "/og-image-1200x630.png",
+    "twitterImage": "/og-image-1200x600.png"
+  },
+  "repositoryUrl": "https://github.com/serenshreya/JalRakshak",
+  "locationContext": "Vadodara, Gujarat, India",
+  "defaultSiteUrl": "http://localhost:5173"
+}
