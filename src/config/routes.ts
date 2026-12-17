@@ -171,6 +171,33 @@ export const APP_ROUTES: RouteMeta[] = [
     priority: 'P1',
     group: 'footer',
   },
+  {
+    path: '/faq',
+    label: 'FAQ',
+    title: 'Frequently Asked Questions — JalRakshak',
+    description:
+      'Answers on Active Hydraulic Diagnostic Mechanism, safety clearance checks, offline behaviour, and calibration.',
+    priority: 'P1',
+    group: 'footer',
+  },
+  {
+    path: '/glossary',
+    label: 'Glossary',
+    title: 'Drainage & Hydraulic Glossary — JalRakshak',
+    description:
+      'Definitions of AHDM, backwater, tank-balance discharge, head differential, and grate clogging.',
+    priority: 'P1',
+    group: 'footer',
+  },
+  {
+    path: '/references',
+    label: 'References',
+    title: 'Research & Patent Library — JalRakshak',
+    description:
+      'Verified peer-reviewed papers, preprints, and prior-art patents on stormwater and sewer monitoring.',
+    priority: 'P1',
+    group: 'footer',
+  },
 ];
 
 export const PRIMARY_NAV_ROUTES = APP_ROUTES.filter((r) => r.group === 'primary');

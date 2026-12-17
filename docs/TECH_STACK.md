@@ -6,6 +6,7 @@ Every external dependency in this repository requires a one-line engineering jus
 
 - `react` & `react-dom`: Component UI runtime for multi-page public, simulator, and operator workflows.
 - `react-router-dom`: Client-side routing across public, operator, and admin views with clean URLs.
+- `leaflet`: Lightweight interactive map rendering OpenStreetMap tiles with explicit ODbL attribution on the Drain Map page.
 - `@fontsource/ibm-plex-sans`: Self-hosted SIL OFL UI/body font avoiding third-party font CDNs.
 - `@fontsource/ibm-plex-sans-devanagari`: Self-hosted SIL OFL Devanagari script matching the Aarogya Niriksha wordmark.
 - `@fontsource/ibm-plex-mono`: Self-hosted SIL OFL tabular monospace font for sensor readouts and IDs.
