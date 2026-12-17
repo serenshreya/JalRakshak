@@ -21,7 +21,12 @@
 ## 2. Online Production Mode
 
 - Serve the prerendered static `dist/` bundle behind HTTPS with strict CSP, HSTS, and `SITE_URL` set to the canonical `https://` origin.
-- Run FastAPI inside a non-root container (`ENV=production`, `EXPO_MODE=false`) backed by PostgreSQL or a regularly snapshotted SQLite volume, behind TLS termination.
+- Build and run the FastAPI container from `backend/Dockerfile` (`python:3.11.11-slim-bookworm`, non-root UID `10001`, `ENV=production`, `EXPO_MODE=false`) backed by PostgreSQL or a snapshotted SQLite volume behind TLS termination:
+  ```bash
+  docker build -t jalrakshak-backend:0.2.0 ./backend
+  docker run --rm -p 8000:8000 --env-file .env jalrakshak-backend:0.2.0
+  ```
+  _(Note: `docker` CLI is not installed in the build environment here, so `backend/Dockerfile` has not been container-built locally.)_
 - Store `SESSION_SECRET`, `ADMIN_INITIAL_PASSWORD`, and open-data API keys strictly in runtime environment secrets—never committed to Git.
 
 ---
