@@ -20,13 +20,26 @@ jobs:
           node-version: '20'
           cache: 'npm'
       - run: npm ci
+      - run: npm run format:check
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm run format:check
       - run: npm test
       - run: npm run build
       - name: Audit production npm dependencies
         run: npm audit --omit=dev --audit-level=high
+
+  backend:
+    name: Backend Pytest & Bandit Security Scan
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --extra dev
+      - run: uv run pytest -v
+      - run: uv run bandit -r app -ll
 
   secret-scan:
     name: Secret Scan (Gitleaks)

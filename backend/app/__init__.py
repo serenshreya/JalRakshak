@@ -1,0 +1,1 @@
+"""JalRakshak FastAPI backend package."""
