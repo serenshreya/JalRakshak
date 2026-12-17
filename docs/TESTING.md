@@ -44,7 +44,7 @@ npm audit --omit=dev   -> found 0 vulnerabilities (10 vulnerabilities remain in 
 ```
 
 - **Vitest** (`npm test`): `7` test files, `20 passed` (`src/simulator/physics.test.ts`, `src/App.test.tsx`, `src/pages/SimulatorPage.test.tsx`, `src/pages/DashboardAlerts.test.tsx`, `src/pages/Phase4Pages.test.tsx`, `src/pages/Phase5Pages.test.tsx`, `src/pages/Phase6Pages.test.tsx`).
-- **Playwright + `axe-core`** (`npx playwright test`): `16 passed` across `phase2.spec.ts`, `phase3.spec.ts`, `phase4.spec.ts`, and `phase5.spec.ts` covering `360`, `768`, `1024`, and `1440 px` viewports in light and dark themes (`0` horizontal scroll overflow; `0` serious or critical WCAG violations; verified `site.webmanifest`, favicons, OG images, and simulator pulse).
+- **Playwright + `axe-core`** (`npx playwright test`): `18 passed` across `phase2.spec.ts`, `phase3.spec.ts`, `phase4.spec.ts`, `phase5.spec.ts`, and `phase6.spec.ts` covering `360`, `768`, `1024`, and `1440 px` viewports in light and dark themes (`0` horizontal scroll overflow; `0` serious or critical WCAG violations; verified `site.webmanifest`, favicons, OG images, simulator pulse, `/admin` auth gate, and `/expo-qr.html`).
 
 ---
 
