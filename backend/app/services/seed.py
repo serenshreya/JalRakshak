@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.analysis.classifier import ensure_default_baselines
 from app.auth.security import generate_device_api_key, hash_password
+from app.collectors.service import seed_dataset_registry
 from app.config import get_settings
 from app.models import Alert, AlertEvent, Device, Drain, User
 
@@ -26,6 +27,7 @@ def seed_initial_data(db: Session) -> None:
                 )
             )
             db.commit()
+    seed_dataset_registry(db)
 
     demo_nodes = [
         ("JR-01", "Expo Benchtop Rig", "Vadodara Tech Expo Bench (Demo)", "Ajwa Road Demo Node (JR-01)", 22.3135, 73.2355),
@@ -61,6 +63,7 @@ def seed_initial_data(db: Session) -> None:
         ensure_default_baselines(db, dev_id)
 
     db.commit()
+    seed_dataset_registry(db)
 
     # Seed one clearly labelled SIMULATED illustrative alert if alerts table is empty
     if db.query(Alert).count() == 0:
@@ -92,3 +95,4 @@ def seed_initial_data(db: Session) -> None:
             )
         )
         db.commit()
+    seed_dataset_registry(db)
