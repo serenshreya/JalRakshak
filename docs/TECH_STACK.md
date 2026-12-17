@@ -19,7 +19,7 @@ Every external dependency in this repository requires a one-line engineering jus
 - `eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `eslint-plugin-security`: Code quality and static security linting.
 - `prettier`: Deterministic code formatting across TypeScript, JSON, and Markdown.
 - `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`: Fast unit and component integration testing.
-- `@playwright/test` _(plus `@axe-core/playwright` in Phase 2+)_: Multi-viewport E2E browser testing and automated WCAG accessibility checks.
+- `@playwright/test` & `@axe-core/playwright`: Multi-viewport E2E browser testing and automated WCAG accessibility audits.
 - `sharp`: Reproducible raster resizing, maskable icon padding, and OG social image generation.
 - `png-to-ico`: Generates a single multi-resolution `favicon.ico` (`16/32/48 px`).
 - `svgo`: Optimizes custom SVG icons and favicon vector output.
