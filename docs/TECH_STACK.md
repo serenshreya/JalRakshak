@@ -24,6 +24,7 @@ Every external dependency in this repository requires a one-line engineering jus
 - `sharp`: Reproducible raster resizing, maskable icon padding, and OG social image generation.
 - `png-to-ico`: Generates a single multi-resolution `favicon.ico` (`16/32/48 px`).
 - `svgo`: Optimizes custom SVG icons and favicon vector output.
+- `qrcode`: Generates a scannable vector SVG QR code for the printable `public/expo-qr.html` booth handout.
 
 ## Backend (`backend/pyproject.toml`, managed via `uv` — Phase 3+)
 
