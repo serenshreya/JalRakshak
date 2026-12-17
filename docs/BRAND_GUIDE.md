@@ -1,10 +1,10 @@
 # Brand Guide — Aarogya Niriksha & JalRakshak
 
-## 1. Pending Brand Decision (Documented Open Item)
+## 1. Brand Architecture Decision (Confirmed: Option A)
 
-- **Active Interim Setup (Option A)**: `Aarogya Niriksha` serves as the umbrella public-health and environmental monitoring platform, hosting `JalRakshak` (`"Detect before disaster."`) as its stormwater drainage diagnostic module.
-- **Alternative (Option B)**: Rename the web property to `JalRakshak` and commission a drainage-specific mark prior to commercial/municipal rollout so municipal engineers do not encounter lung imagery on a stormwater platform.
-- **Single-Source Configuration**: All brand names, taglines, colors, logo paths, and descriptions live in `brand.config.json` and `src/config/brand.ts`. Switching between Option A and Option B requires editing only that configuration and regenerating assets.
+- **Confirmed Brand Structure (Option A)**: `Aarogya Niriksha` serves as the umbrella public-health and environmental monitoring platform, hosting `JalRakshak` (`"Detect before disaster."`) as its stormwater drainage diagnostic module.
+- **Alternative Considered (Option B)**: Rename the web property to `JalRakshak` and commission a drainage-specific mark prior to commercial/municipal rollout so municipal engineers do not encounter lung imagery on a stormwater platform.
+- **Single-Source Configuration**: All brand names, taglines, colors, logo paths, and descriptions live in `brand.config.json` and `src/config/brand.ts`. Future transitions remain a single-config change plus asset regeneration.
 - **Tagline Separation Rule**: `"Detect. Diagnose. Breathe Better."` belongs solely to the supplied umbrella logo artwork and is **never** repeated in drainage page copy; all JalRakshak drainage pages use `"Detect before disaster."`.
 
 ---

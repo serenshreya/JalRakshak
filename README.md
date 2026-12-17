@@ -53,3 +53,9 @@ uv run pytest -v
 - [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) · [BRAND_GUIDE.md](docs/BRAND_GUIDE.md) · [DESIGN_REVIEW.md](docs/DESIGN_REVIEW.md)
 - [BUSINESS_MODEL.md](docs/BUSINESS_MODEL.md) · [MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md) · [FEASIBILITY_REPORT.md](docs/FEASIBILITY_REPORT.md) · [FUTURE_ROADMAP.md](docs/FUTURE_ROADMAP.md)
 - [JUDGES_PITCH.md](docs/JUDGES_PITCH.md) · [PITCH_DECK_OUTLINE.md](docs/PITCH_DECK_OUTLINE.md) · [A1_POSTER_AND_QR.md](docs/A1_POSTER_AND_QR.md) · [MODEL_CARD.md](docs/MODEL_CARD.md) · [TESTING.md](docs/TESTING.md)
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).

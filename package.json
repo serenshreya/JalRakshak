@@ -2,6 +2,7 @@
   "name": "jalrakshak-web",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Aarogya Niriksha — JalRakshak Intelligent Self-Diagnosing Stormwater Drainage System",
   "scripts": {
