@@ -1,0 +1,245 @@
+{
+  "_meta": {
+    "purpose": "Vetted seed list for the Research Library, Open Data and Context pages. Metadata only. Re-verify each DOI via Crossref before publishing.",
+    "verified_on": "2026-12-18",
+    "verification_method": "Existence, title and licence statements checked against search results from the publisher, repository or provider pages on this date. Authors/years are given only where the checked page showed them.",
+    "rules": [
+      "Store metadata and links only; do not copy abstracts, figures or full text unless the item's licence allows it and attribution is shown.",
+      "Third-party datasets are real data from OTHER sites and systems; never present them as JalRakshak sensor data or as evidence of JalRakshak accuracy."
+    ]
+  },
+  "papers_verified": [
+    {
+      "title": "Real-Time sanitary sewer blockage detection system using IoT",
+      "authors": "Faris N., Zayed T., Aghdam E., Fares A., Alshami A.",
+      "venue": "Measurement, vol. 226 (2024)",
+      "doi": "10.1016/j.measurement.2024.114146",
+      "relevance": "Low-power level sensors plus 4G; decision rules and time-series analysis to flag blockages; field-tested on sanitary sewers (not stormwater).",
+      "status": "existence_and_metadata_verified"
+    },
+    {
+      "title": "Real-Time Identification and Positioning of Sewer Blockage Based on Liquid Level Analysis in Rural Area",
+      "authors": "Zhao F., Nair A., Zhang J., Liu C.",
+      "venue": "Processes 11(1):161 (2023)",
+      "doi": "10.3390/pr11010161",
+      "relevance": "Closest published prior art to our upstream/downstream level logic: blockage identified from level range and rate of change upstream and downstream; pilot- and full-scale experiments; ultrasonic level sensors.",
+      "status": "existence_and_metadata_verified",
+      "licence_note": "MDPI open access; confirm the exact CC licence on the article page before reusing any figure."
+    },
+    {
+      "title": "Experimental Study on the Inlet Discharge Capacity under Different Clogging Conditions",
+      "authors": "Hao X., Mu J., Shi H.",
+      "venue": "Water 13(6):826 (2021)",
+      "doi": "10.3390/w13060826",
+      "relevance": "Inlet discharge under different clogging conditions; weir-like vs orifice-like flow; supports the inlet-blockage scenario.",
+      "status": "existence_and_metadata_verified"
+    },
+    {
+      "title": "Experimental investigation of blockage on a storm network system (grate and pipe blockage ratios)",
+      "authors": "to be confirmed via Crossref",
+      "venue": "Water 12(7):1974 (2020)",
+      "url": "https://www.mdpi.com/2073-4441/12/7/1974",
+      "relevance": "Grate blockage 12.5-50% and pipe blockage ratios vs system efficiency; useful for choosing our 25/50/75% test levels.",
+      "status": "existence_verified_authors_and_exact_title_to_confirm"
+    },
+    {
+      "title": "Prediction of Hydraulic Blockage at Culverts using Lab Scale Simulated Hydraulic Data",
+      "authors": "Iqbal U., Riaz M.Z.B., Barthelemy J., Perez P.",
+      "venue": "Urban Water Journal; preprint arXiv:2103.10930",
+      "url": "https://arxiv.org/abs/2103.10930",
+      "relevance": "Uses upstream level, downstream level, velocity and inlet discharge with ML regression; lab flume data. Good comparison for our rules-vs-ML work.",
+      "status": "existence_verified_journal_year_to_confirm"
+    },
+    {
+      "title": "Culvert hydraulic-vs-visual blockage study introducing the Hydraulics-Lab Blockage Dataset (HBD) and Visual Hydraulics-Lab Dataset (VHD)",
+      "authors": "to be confirmed via Crossref",
+      "venue": "Neural Computing and Applications (2022)",
+      "doi": "10.1007/s00521-022-07593-8",
+      "relevance": "Names two lab datasets; check the paper's data-availability statement for whether and how they are public.",
+      "status": "existence_verified_title_and_authors_to_confirm"
+    },
+    {
+      "title": "Advancing sanitary surveillance: Innovating a live-feed sewer monitoring framework for effective water level and chamber cover detections",
+      "authors": "to be confirmed via Crossref",
+      "venue": "Heliyon 10(6):e27395 (2024)",
+      "doi": "10.1016/j.heliyon.2024.e27395",
+      "relevance": "Live sewer water-level monitoring framework; related system design.",
+      "status": "existence_and_title_verified"
+    },
+    {
+      "title": "Real-Time detection of sewer water levels and blockages using UHF-RFID sensors",
+      "authors": "to be confirmed via Crossref",
+      "venue": "Water Research (2025)",
+      "doi": "10.1016/j.watres.2025.123380",
+      "relevance": "Blockage severity from correlating surface velocity and depth in a flume.",
+      "status": "existence_and_title_verified",
+      "licence_note": "Repository copy shown as CC BY-NC-ND 4.0; link only."
+    },
+    {
+      "title": "Data From the Drain: A Sensor Framework That Captures Multiple Drivers of Chronic Coastal Floods",
+      "authors": "Sunny Day Flooding Project team (confirm via Crossref)",
+      "venue": "preprint / journal (confirm)",
+      "url": "https://eartharxiv.org/repository/object/3229/download/9941/",
+      "relevance": "Low-cost open-source storm-drain level sensor framework; its data are on Zenodo (see datasets).",
+      "status": "existence_and_title_verified"
+    }
+  ],
+  "papers_unverified_do_not_cite_until_checked": [
+    {
+      "claim_source": "user notes",
+      "title": "Full-scale experimental study on hydraulic efficiency of grate inlets under grate and storm sewer blockage conditions (Korean study)",
+      "note": "Not found by exact title in this check. Ask the user for the link or DOI; do not cite from memory."
+    },
+    {
+      "claim_source": "user notes",
+      "doi": "10.1061/jitse4.iseng-2792",
+      "title": "Laboratory study of IoT-based culvert blockage detection",
+      "note": "This DOI was not confirmed in this check. Resolve via Crossref before citing."
+    },
+    {
+      "claim_source": "user notes",
+      "title": "Cornell storm sewer monitoring research (eCommons)",
+      "note": "Not checked."
+    },
+    {
+      "claim_source": "user notes",
+      "title": "Times of India report, Feb 2025, VMC/VUDA desilting incl. Ajwa crossroads to Sikandarpura",
+      "note": "Not checked. Link-only reference; confirm the URL and date first."
+    }
+  ],
+  "patents_verified_prior_art": [
+    {
+      "number": "US 12,363,513 B2",
+      "title": "System and method of monitoring a drainage network",
+      "inventors": "Cheng C.H. et al. (Hong Kong)",
+      "granted": "about 15 July 2025 (USPTO Official Gazette)",
+      "summary": "Claim 1 covers a rainwater drainage network monitoring system with a blockage-sensing module, a processing module and a low-power wireless module, powered by a standalone supply.",
+      "use": "Prior art for passive blockage sensing + LPWAN alerts. Not a legal opinion."
+    },
+    {
+      "number": "US 12,252,874 B2",
+      "title": "Decoupling tidal effects from water depth measurements in stormwater drainage systems",
+      "granted": "about 18 March 2025 (USPTO Official Gazette)",
+      "summary": "Method that models tidal backflow effects on depth time-series at drainage monitoring points.",
+      "use": "Relevant to our BACKWATER scenario."
+    },
+    {
+      "number": "US 8,220,484",
+      "title": "Monitoring systems and methods for sewer and other conduit systems",
+      "summary": "Sensor network estimating blockage state of sewer sections from measured parameters, including partial blockage between nodes.",
+      "use": "Prior art for sensor-network partial-blockage estimation.",
+      "status": "title_and_gist_seen_in_search_result_check_claims"
+    },
+    {
+      "number": "US 9,541,432 (family)",
+      "title": "Flow imaging and monitoring for synchronized management of wide area drainage",
+      "summary": "Family of patents on imaging/acoustic flow monitoring; some claims mention actuators controlling flow.",
+      "use": "Prior art on actuators and drainage monitoring; read the claims before making any novelty statement.",
+      "status": "family_seen_in_search_result_check_claims"
+    }
+  ],
+  "datasets_verified_open": [
+    {
+      "title": "Storm drain water level measurements from Beaufort, North Carolina",
+      "doi": "10.5281/zenodo.7135955",
+      "licence": "CC BY 4.0",
+      "coverage": "22 Jun - 30 Nov 2021",
+      "format": "CSV (about 3.6 MB)",
+      "use": "Real storm-drain level time series for testing the dashboard, stale-data handling and sensor-fault/anomaly detection. Different site and sensor type (pressure logger)."
+    },
+    {
+      "title": "High resolution hydrometric and sewer system monitoring of an urban catchment with complex flood risk (Blue Heart)",
+      "doi": "10.5281/zenodo.20699635",
+      "licence": "CC BY 4.0",
+      "published": "15 Jun 2026 (v1.0)",
+      "coverage": "497 gauges, 78 km2 UK catchment incl. road gullies and in-sewer level sensors",
+      "use": "Large real dataset for anomaly-detection pipeline tests and a Research Data page. Check file sizes before downloading."
+    },
+    {
+      "title": "Continuous sewer hydraulic and pollutant concentration observations 2008-2011 (Graz-West R05 CSO)",
+      "doi": "10.5281/zenodo.15783832",
+      "licence": "CC BY 4.0",
+      "published": "5 Jan 2026 (v0.1)",
+      "coverage": "ultrasonic level sensors in inflow conduit, chamber and overflow conduit, 1-3 min intervals",
+      "use": "Closest analogue to chamber-level measurements; useful for rate-of-rise and recovery-time feature design."
+    },
+    {
+      "title": "Flowbru Monitoring Dataset (Brussels Left-Bank North catchment)",
+      "doi": "10.5281/zenodo.24155940",
+      "licence": "CC BY 4.0",
+      "published": "12 Nov 2026 (v1.0)",
+      "use": "Sewer, CSO, surface-water and rainfall observations; context for Research Data page."
+    },
+    {
+      "title": "Dataset blockage report (sewer blockages due to fat/oil/grease accumulation)",
+      "doi": "10.5281/zenodo.14391872",
+      "licence": "CC BY 4.0",
+      "format": "CSV (about 103 KB)",
+      "use": "Blockage-event records, not hydraulic sensor data; low relevance. Check columns and language first."
+    }
+  ],
+  "datasets_to_check_availability": [
+    {
+      "title": "Hydraulics-Lab Blockage Dataset (HBD) and Visual Hydraulics-Lab Dataset (VHD)",
+      "note": "Named in a Neural Computing and Applications paper. Public availability and licence NOT confirmed."
+    },
+    {
+      "title": "Storm Drains (Washington DC inventory)",
+      "note": "Listed on Kaggle as CC0, but Kaggle needs a login and the original is Open Data DC. Asset inventory only, not sensor data; prefer the original publisher."
+    }
+  ],
+  "provider_terms_checked": {
+    "open_meteo": {
+      "status": "usable_with_conditions",
+      "terms": "Free API for non-commercial use under CC BY 4.0; free tier under 10,000 calls/day, 5,000/hour, 600/minute; attribution link required (e.g. 'Weather data by Open-Meteo.com'). Sites with subscriptions or ads, and commercial products, count as commercial and need a paid plan. Also offers Flood and Elevation APIs.",
+      "source": "open-meteo.com/en/terms"
+    },
+    "openalex": {
+      "status": "usable",
+      "terms": "Data are CC0. API now needs a free API key (keep in env var); free budget is limited per day; list calls cost more than single-record calls. Verify current limits in the docs before building.",
+      "source": "OpenAlex developer docs; PyAlex notes an API key is required from 13 Feb 2026"
+    },
+    "crossref": {
+      "status": "usable",
+      "terms": "Bibliographic metadata are facts with no reuse restrictions. Use the polite pool by sending a mailto address. Since 21 Jul 2026: single-record 10 req/s polite, list queries 3 req/s polite.",
+      "source": "crossref.org documentation and community announcements"
+    },
+    "openstreetmap_overpass": {
+      "status": "usable_with_conditions",
+      "terms": "ODbL; credit '(c) OpenStreetMap contributors'; share-alike applies to derived databases you publish. Public Overpass servers expect about 10,000 requests and 1 GB per day as an outer ceiling, and far less for regular automated use. Cache one Vadodara extract and refresh it rarely; never query Overpass from visitors' browsers.",
+      "source": "OSM wiki and community discussion on Overpass usage; check the current OSMF API usage policy before launch"
+    },
+    "data_gov_in": {
+      "status": "usable_per_dataset",
+      "terms": "Datasets are under the Government Open Data License - India (GODL-India) unless the dataset's own licence metadata says otherwise: use and adaptation allowed, including commercial use, with attribution of provider, source and licence; no implied endorsement; excludes personal data and official logos/emblems; no guarantee of continued supply.",
+      "source": "data.gov.in terms of use and GODL-India text"
+    },
+    "nasa_gpm_imerg": {
+      "status": "usable_with_conditions",
+      "terms": "Open access; acknowledge NASA and cite the dataset. Some PPS data services require free registration. IMERG is moving from V07 to V08 during 2026, so pin the version. Early/Late runs are near-real-time, Final is the research product. Open-Meteo is simpler for rainfall context.",
+      "source": "gpm.nasa.gov data policy pages; earthdata.nasa.gov data use policy"
+    },
+    "imd": {
+      "status": "do_not_scrape_or_redistribute",
+      "terms": "IMD's data-supply paperwork says supplied data are for the requester's own declared use and must not be passed on through internet/electronic media; an IMD RTI reply says AWS data may not be used commercially. Link out to IMD's public pages and warnings instead of copying data.",
+      "source": "IMD undertaking forms and RTI reply (secondary summary; confirm on mausam.imd.gov.in)"
+    },
+    "bhuvan_nrsc": {
+      "status": "link_only",
+      "terms": "NRSC/ISRO describe a single-user, non-transferable licence for Earth Observation data after registration. Do not redistribute; link out.",
+      "source": "quoted on the OSM wiki page for Indian government data; confirm on bhuvan.nrsc.gov.in"
+    },
+    "india_wris": {
+      "status": "not_reviewed",
+      "terms": "Not checked. Link-only until the terms are read and logged."
+    },
+    "zenodo": {
+      "status": "usable_per_record",
+      "terms": "Each record states its own licence (the five above are CC BY 4.0). Zenodo API terms and rate limits were NOT checked; verify before enabling the collector."
+    },
+    "news_sites": {
+      "status": "link_only",
+      "terms": "Not reviewed individually. Default: title, date, outlet, link and a short original summary only; no scraping of article text."
+    }
+  }
+}

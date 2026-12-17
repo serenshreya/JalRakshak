@@ -1,0 +1,41 @@
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4 portrait;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .app-header,
+  .mode-banner,
+  .mobile-tabbar,
+  .app-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #000000 !important;
+    page-break-after: avoid;
+  }
+
+  .panel {
+    border: 1px solid #888888 !important;
+    background: #ffffff !important;
+    break-inside: avoid;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 8.5pt;
+    color: #333333;
+  }
+}
