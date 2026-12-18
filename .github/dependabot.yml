@@ -5,6 +5,17 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: 'vite'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'vitest'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'jsdom'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'svgo'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@axe-core/playwright'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
     groups:
       npm-minor-patch:
         update-types:
