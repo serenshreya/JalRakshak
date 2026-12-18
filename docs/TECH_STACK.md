@@ -30,6 +30,7 @@ Every external dependency in this repository requires a one-line engineering jus
 
 - `fastapi` & `uvicorn`: Async Python REST + WebSocket backend matching Pydantic validation and scientific Python tooling.
 - `sqlalchemy` & `alembic`: Portable ORM and versioned schema migrations (SQLite for Expo MVP, PostgreSQL-ready).
+- `psycopg`: PostgreSQL 3.x driver enabling managed PostgreSQL connections (`DATABASE_URL`) in online Render deployments.
 - `argon2-cffi`: Memory-hard password hashing (`argon2id`) for operator/admin accounts.
 - `httpx`: Async HTTP client with strict timeout and domain allow-list checks for legal open-data collectors.
 - `pytest`, `pip-audit`, `bandit`: Automated API/security tests, dependency vulnerability audits, and Python SAST.

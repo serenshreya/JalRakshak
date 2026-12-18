@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getApiBaseUrl } from '../services/api';
 
 interface ExperimentRow {
   id: number;
@@ -30,8 +31,7 @@ export function ExperimentsPage() {
   const [runs, setRuns] = useState<ExperimentRow[]>([]);
 
   useEffect(() => {
-    const base =
-      (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8000';
+    const base = getApiBaseUrl();
     fetch(`${base}/api/experiments`)
       .then((r) => r.json())
       .then((rows: ExperimentRow[]) => {

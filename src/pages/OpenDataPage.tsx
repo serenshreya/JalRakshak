@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DataSourceBadge } from '../components/DataSourceBadge';
 import vettedSeed from '../data/vetted_sources_seed.json';
+import { getApiBaseUrl } from '../services/api';
 
 interface ApiDataset {
   id: number;
@@ -26,8 +27,7 @@ export function OpenDataPage() {
   const [datasets, setDatasets] = useState<ApiDataset[]>([]);
 
   useEffect(() => {
-    const base =
-      (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8000';
+    const base = getApiBaseUrl();
     fetch(`${base}/api/datasets`)
       .then((r) => r.json())
       .then((rows: ApiDataset[]) => {

@@ -1,6 +1,59 @@
-const API_BASE =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8000';
-const WS_BASE = (import.meta.env.VITE_WS_BASE_URL as string | undefined) || 'ws://localhost:8000';
+function normalizeBaseUrl(raw?: string): string | null {
+  if (!raw || !raw.trim()) return null;
+  return raw.trim().replace(/\/+$/, '');
+}
+
+function isLocalHostname(urlStr: string): boolean {
+  try {
+    const parsed = new URL(urlStr);
+    return parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+  } catch {
+    return urlStr.includes('localhost') || urlStr.includes('127.0.0.1');
+  }
+}
+
+export function getApiBaseUrl(): string {
+  return (
+    normalizeBaseUrl(import.meta.env.VITE_API_BASE_URL as string | undefined) ??
+    'http://localhost:8000'
+  );
+}
+
+export function buildLiveWsUrl(opts?: {
+  apiBase?: string;
+  wsBase?: string;
+  pageProtocol?: string;
+  isProd?: boolean;
+}): string {
+  const apiBase = normalizeBaseUrl(opts?.apiBase ?? getApiBaseUrl()) ?? 'http://localhost:8000';
+  const explicitWs = normalizeBaseUrl(
+    opts?.wsBase ?? (import.meta.env.VITE_WS_BASE_URL as string | undefined),
+  );
+  const isProd = opts?.isProd ?? import.meta.env.PROD;
+  const isHttpsPage =
+    (opts?.pageProtocol ?? (typeof window !== 'undefined' ? window.location.protocol : '')) ===
+    'https:';
+
+  let baseWs = explicitWs;
+  if (!baseWs) {
+    if (apiBase.startsWith('https://')) {
+      baseWs = `wss://${apiBase.slice('https://'.length)}`;
+    } else if (apiBase.startsWith('http://')) {
+      baseWs = `ws://${apiBase.slice('http://'.length)}`;
+    } else {
+      baseWs = apiBase;
+    }
+  }
+
+  // Enforce wss:// in production or over HTTPS pages (never downgrade non-localhost traffic to ws://)
+  if ((isProd || isHttpsPage) && baseWs.startsWith('ws://') && !isLocalHostname(baseWs)) {
+    baseWs = `wss://${baseWs.slice('ws://'.length)}`;
+  }
+
+  return `${baseWs}/ws/live`;
+}
+
+const API_BASE = getApiBaseUrl();
 
 export interface ApiReading {
   id: number;
@@ -92,7 +145,7 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export function getLiveWsUrl(): string {
-  return `${WS_BASE}/ws/live`;
+  return buildLiveWsUrl();
 }
 
 export function getAlertsExportUrl(): string {

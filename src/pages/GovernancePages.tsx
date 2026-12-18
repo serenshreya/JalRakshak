@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { BRAND } from '../config/brand';
 import vettedSeed from '../data/vetted_sources_seed.json';
+import { getApiBaseUrl } from '../services/api';
 
 export function AboutPage() {
   return (
@@ -88,8 +89,7 @@ export function FeedbackPage() {
       setError('Please enter at least 4 characters.');
       return;
     }
-    const base =
-      (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8000';
+    const base = getApiBaseUrl();
     try {
       const res = await fetch(`${base}/api/feedback`, {
         method: 'POST',

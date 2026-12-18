@@ -6,6 +6,7 @@ from typing import Any
 import httpx
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.models import Dataset, DatasetRecord
 
 ALLOWED_DOMAINS: frozenset[str] = frozenset(
@@ -173,12 +174,21 @@ def collect_dataset(
             }
 
     try:
+        settings = get_settings()
+        ua = (
+            f"{USER_AGENT} (mailto:{settings.contact_email})"
+            if settings.contact_email
+            else USER_AGENT
+        )
+        req_params: dict[str, str] = {}
+        if ds.source_url.startswith("https://api.openalex.org") and settings.openalex_api_key:
+            req_params["api_key"] = settings.openalex_api_key
         with httpx.Client(
             timeout=10.0,
-            headers={"User-Agent": USER_AGENT},
+            headers={"User-Agent": ua},
             transport=transport,
         ) as client:
-            resp = client.get(ds.source_url)
+            resp = client.get(ds.source_url, params=req_params or None)
             resp.raise_for_status()
             if len(resp.content) > MAX_RESPONSE_BYTES:
                 raise ValueError("Response exceeds 2 MB safety cap")

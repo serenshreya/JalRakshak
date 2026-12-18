@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { DataSourceBadge } from '../components/DataSourceBadge';
-import { api } from '../services/api';
+import { api, getApiBaseUrl } from '../services/api';
 
 interface DrainNode {
   id: string;
@@ -42,9 +42,7 @@ export function DrainMapPage() {
     api
       .health()
       .then(() =>
-        fetch(
-          `${(import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8000'}/api/drains`,
-        )
+        fetch(`${getApiBaseUrl()}/api/drains`)
           .then((r) => r.json())
           .then((rows: DrainNode[]) => {
             if (Array.isArray(rows) && rows.length > 0) setDrains(rows);

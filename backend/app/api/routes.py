@@ -116,7 +116,7 @@ def login(
         key=SESSION_COOKIE_NAME,
         value=token,
         httponly=True,
-        samesite="lax",
+        samesite=settings.cookie_samesite,
         secure=not settings.expo_mode and settings.env == "production",
         max_age=settings.session_ttl_minutes * 60,
         path="/",

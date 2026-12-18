@@ -1,6 +1,13 @@
+import sys
 from logging.config import fileConfig
+from pathlib import Path
+
 from alembic import context
 from sqlalchemy import engine_from_config, pool
+
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
+if str(BACKEND_ROOT) not in sys.path:
+    sys.path.insert(0, str(BACKEND_ROOT))
 
 from app.config import get_settings
 from app.database import Base
@@ -10,7 +17,7 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-config.set_main_option("sqlalchemy.url", get_settings().database_url)
+config.set_main_option("sqlalchemy.url", get_settings().normalized_database_url)
 target_metadata = Base.metadata
 
 

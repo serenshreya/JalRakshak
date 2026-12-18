@@ -211,3 +211,20 @@ def test_sqlite_backup_and_restore(client):
             assert count >= 2
         finally:
             conn.close()
+
+
+def test_deployment_env_aliases_and_postgres_url_normalization(monkeypatch):
+    from app.config import Settings
+
+    monkeypatch.setenv("SECRET_KEY", "prod-secret-key-example-value")
+    monkeypatch.setenv("CORS_ORIGINS", "https://jalrakshak.vercel.app,https://example.com")
+    monkeypatch.setenv("DATABASE_URL", "postgres://user:pass@host:5432/dbname")
+    monkeypatch.setenv("CONTACT_EMAIL", "ops@example.com")
+    monkeypatch.setenv("OPENALEX_API_KEY", "oa-key-123")
+
+    cfg = Settings()
+    assert cfg.session_secret == "prod-secret-key-example-value"
+    assert cfg.cors_origins_list == ["https://jalrakshak.vercel.app", "https://example.com"]
+    assert cfg.normalized_database_url == "postgresql+psycopg://user:pass@host:5432/dbname"
+    assert cfg.contact_email == "ops@example.com"
+    assert cfg.openalex_api_key == "oa-key-123"

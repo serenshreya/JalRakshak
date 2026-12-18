@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api, type AuthUser } from '../services/api';
+import { api, getApiBaseUrl, type AuthUser } from '../services/api';
 
 interface AuditRow {
   id: number;
@@ -26,7 +26,7 @@ export function AdminPage() {
   const [audit, setAudit] = useState<AuditRow[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  const base = (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8000';
+  const base = getApiBaseUrl();
 
   useEffect(() => {
     api
