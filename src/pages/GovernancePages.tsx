@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { IMAGE_CREDITS } from '../components/MediaFigures';
 import { BRAND } from '../config/brand';
 import vettedSeed from '../data/vetted_sources_seed.json';
 
@@ -289,6 +290,102 @@ export function ReferencesPage() {
             </li>
           ))}
         </ul>
+      </section>
+    </div>
+  );
+}
+
+export function ImageCreditsPage() {
+  return (
+    <div className="container">
+      <div className="eyebrow">Open-Licence Asset Provenance</div>
+      <h1>Image Credits & Media Policy</h1>
+      <p>
+        Every photograph on this website is stored locally under <code>/assets-src/images</code> and
+        compiled into self-hosted responsive AVIF/WebP sets in <code>/public/images</code> (zero
+        external hotlinking, zero Google Images, zero news-site photos, and zero AI-generated
+        people). All external photographs carry the caption{' '}
+        <strong>&ldquo;Illustrative photo, not our data.&rdquo;</strong>
+      </p>
+
+      <section className="panel" style={{ marginBottom: 'var(--space-6)' }}>
+        <h2>Openly Licensed Photographs (Wikimedia Commons)</h2>
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Image credits table">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Preview</th>
+                <th scope="col">Scene & Caption</th>
+                <th scope="col">Author</th>
+                <th scope="col">Licence</th>
+                <th scope="col">Source & Date Checked</th>
+              </tr>
+            </thead>
+            <tbody>
+              {IMAGE_CREDITS.map((img) => (
+                <tr key={img.id}>
+                  <td style={{ width: '140px' }}>
+                    <picture>
+                      <source type="image/avif" srcSet={`/images/${img.id}-480w.avif`} />
+                      <source type="image/webp" srcSet={`/images/${img.id}-480w.webp`} />
+                      <img
+                        src={`/images/${img.id}-480w.webp`}
+                        alt={img.alt}
+                        width={img.width}
+                        height={img.height}
+                        loading="lazy"
+                        decoding="async"
+                        style={{
+                          width: '120px',
+                          height: 'auto',
+                          display: 'block',
+                          borderRadius: 'var(--radius-sm)',
+                        }}
+                      />
+                    </picture>
+                  </td>
+                  <td>
+                    <strong>{img.title}</strong>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--color-ink-muted)' }}>
+                      Illustrative photo, not our data. Used on:{' '}
+                      {img.usedOn.map((u, idx) => (
+                        <span key={u}>
+                          {idx > 0 ? ', ' : ''}
+                          <Link to={u}>{u}</Link>
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+                  <td>{img.author}</td>
+                  <td>
+                    <a href={img.licenseUrl} target="_blank" rel="noreferrer">
+                      {img.license}
+                    </a>
+                  </td>
+                  <td>
+                    <a href={img.sourcePageUrl} target="_blank" rel="noreferrer">
+                      Wikimedia Commons
+                    </a>
+                    <div className="mono" style={{ fontSize: 'var(--text-xs)' }}>
+                      Checked: {img.dateChecked}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="panel">
+        <h2>Hardware Prototype Photo Placeholders</h2>
+        <p style={{ marginBottom: 0 }}>
+          Dedicated <strong>&ldquo;Prototype photo coming&rdquo;</strong> slots are reserved on{' '}
+          <Link to="/problem">Problem & Case Context</Link>,{' '}
+          <Link to="/build-and-cost">Build & Cost</Link>, and{' '}
+          <Link to="/experiments">Experiments</Link> until our benchtop hardware photographs are
+          captured. Full audit records are also tracked in <code>docs/IMAGE_CREDITS.md</code>.
+        </p>
       </section>
     </div>
   );

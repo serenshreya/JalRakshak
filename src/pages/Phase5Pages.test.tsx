@@ -13,6 +13,19 @@ describe('Phase 5 P1, Open Data & Governance Pages', () => {
       screen.getByRole('heading', { name: /Problem & Vadodara Case Context/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Ajwa crossroads towards Sikandarpura/i)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/Illustrative photo, not our data\./i).length,
+    ).toBeGreaterThanOrEqual(4);
+    expect(screen.getByText(/Prototype photo coming/i)).toBeInTheDocument();
+
+    const imgs = document.querySelectorAll('.media-figure__img');
+    expect(imgs.length).toBe(4);
+    imgs.forEach((img) => {
+      expect(img.getAttribute('loading')).toBe('lazy');
+      expect(img.getAttribute('width')).toBeTruthy();
+      expect(img.getAttribute('height')).toBeTruthy();
+      expect(img.getAttribute('alt')).toBeTruthy();
+    });
   });
 
   it('renders Experiments page in honest empty state before real runs exist', () => {
@@ -34,6 +47,7 @@ describe('Phase 5 P1, Open Data & Governance Pages', () => {
       '/faq',
       '/glossary',
       '/references',
+      '/image-credits',
       '/privacy',
       '/terms',
       '/feedback',
@@ -46,5 +60,19 @@ describe('Phase 5 P1, Open Data & Governance Pages', () => {
       expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
       unmount();
     }
+  });
+
+  it('links Image credits from the footer and renders Wikimedia Commons licences', () => {
+    render(
+      <MemoryRouter initialEntries={['/image-credits']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: /Image credits/i })).toHaveAttribute(
+      'href',
+      '/image-credits',
+    );
+    expect(screen.getByText(/Jay Bergesen/i)).toBeInTheDocument();
+    expect(screen.getByText(/CC BY 2\.0/i)).toBeInTheDocument();
   });
 });

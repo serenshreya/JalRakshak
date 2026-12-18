@@ -198,6 +198,15 @@ export const APP_ROUTES: RouteMeta[] = [
     priority: 'P1',
     group: 'footer',
   },
+  {
+    path: '/image-credits',
+    label: 'Image credits',
+    title: 'Image Credits & Open Licences — JalRakshak',
+    description:
+      'Verified Wikimedia Commons source URLs, authors, licences, and inspection dates for all illustrative field photographs.',
+    priority: 'P1',
+    group: 'footer',
+  },
 ];
 
 export const PRIMARY_NAV_ROUTES = APP_ROUTES.filter((r) => r.group === 'primary');

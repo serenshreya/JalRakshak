@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { PrototypePhotoPlaceholder } from '../components/MediaFigures';
 
 interface ExperimentRow {
   id: number;
@@ -123,6 +124,13 @@ export function ExperimentsPage() {
             rule-based hydraulic classifier.
           </p>
         )}
+      </section>
+
+      <section style={{ marginTop: 'var(--space-6)' }}>
+        <PrototypePhotoPlaceholder
+          title="E01–E08 Physical Benchtop Apparatus"
+          description="Reserved for real benchtop photographs showing the 25%/50%/75%/100% perforated pipe inserts, grate obstruction sheet, and elevated backwater weir during trials."
+        />
       </section>
     </div>
   );

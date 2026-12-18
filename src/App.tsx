@@ -14,6 +14,7 @@ import {
   FaqPage,
   FeedbackPage,
   GlossaryPage,
+  ImageCreditsPage,
   PrivacyPage,
   ReferencesPage,
   TermsPage,
@@ -53,6 +54,7 @@ export function App() {
             else if (route.path === '/faq') element = <FaqPage />;
             else if (route.path === '/glossary') element = <GlossaryPage />;
             else if (route.path === '/references') element = <ReferencesPage />;
+            else if (route.path === '/image-credits') element = <ImageCreditsPage />;
             else if (route.path === '/admin') element = <AdminPage />;
             else if (route.path === '/login') element = <LoginPage />;
 

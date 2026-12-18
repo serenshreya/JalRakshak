@@ -1,4 +1,9 @@
 import { Link } from 'react-router-dom';
+import {
+  IMAGE_CREDITS,
+  PrototypePhotoPlaceholder,
+  ResponsivePhoto,
+} from '../components/MediaFigures';
 import './Pages.css';
 
 export function ProblemPage() {
@@ -58,6 +63,24 @@ export function ProblemPage() {
             </span>
           </li>
         </ul>
+      </section>
+
+      <section className="panel" style={{ marginBottom: 'var(--space-6)' }}>
+        <h2>Field Context Gallery (Open-Licensed Photographs)</h2>
+        <p style={{ color: 'var(--color-ink-muted)' }}>
+          All photographs below are self-hosted AVIF/WebP derivatives of verified Wikimedia Commons
+          files, provided strictly as urban context—never as JalRakshak sensor evidence. Full
+          licensing details are listed on <Link to="/image-credits">Image credits</Link>.
+        </p>
+        <div className="two-col" style={{ marginBottom: 'var(--space-4)' }}>
+          {IMAGE_CREDITS.map((entry) => (
+            <ResponsivePhoto key={entry.id} entry={entry} />
+          ))}
+        </div>
+        <PrototypePhotoPlaceholder
+          title="Benchtop Grate & Pipe Blockage Demonstration Rig"
+          description="Reserved for original photographs of our assembled 90 x 45 cm road-grate model, 36 mm transparent pipe obstructions, and ESP32 sensor mount."
+        />
       </section>
 
       <section className="panel">

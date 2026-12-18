@@ -1,3 +1,4 @@
+import { PrototypePhotoPlaceholder } from '../components/MediaFigures';
 import { Icon } from '../components/icons/Icon';
 
 interface BomRow {
@@ -375,6 +376,13 @@ export function BuildAndCostPage() {
           </svg>
         </section>
       </div>
+
+      <section style={{ marginBottom: 'var(--space-6)' }}>
+        <PrototypePhotoPlaceholder
+          title="Assembled 90 × 45 cm Expo Rig & Waterproof Electronics Bay"
+          description="Reserved for photographs of our soldered ESP32 Echo voltage dividers, SG90 100 ml test flap, recirculation pump toggle cutoff, and transparent chambers."
+        />
+      </section>
 
       {/* Electronics & Water Safety Precautions */}
       <section className="panel" style={{ borderLeft: '4px solid var(--color-red)' }}>

@@ -7,7 +7,7 @@
   "description": "Aarogya Niriksha — JalRakshak Intelligent Self-Diagnosing Stormwater Drainage System",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run images:generate && tsc -b && vite build",
     "build:ssg": "npm run build && node scripts/prerender/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "brand:generate": "node scripts/generate-brand-assets/generate.mjs",
+    "images:generate": "node scripts/generate-images/generate.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

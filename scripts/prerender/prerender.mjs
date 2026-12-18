@@ -97,6 +97,12 @@ const PUBLIC_SEO_ROUTES = [
     title: 'Terms of Use | Aarogya Niriksha',
     description: 'Scope, simulation disclaimer, and acceptable use.',
   },
+  {
+    path: '/image-credits',
+    title: 'Image Credits & Open Licences | Aarogya Niriksha',
+    description:
+      'Verified Wikimedia Commons source URLs, authors, licences, and inspection dates for all illustrative field photographs.',
+  },
 ];
 
 const MIME = {
@@ -105,6 +111,10 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
