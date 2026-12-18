@@ -36,6 +36,6 @@ JalRakshak reports classification accuracy strictly from recorded physical runsâ
   ```bash
   cd backend
   uv run python scripts/import_experiments_csv.py ../data/templates/your_real_runs.csv --db jalrakshak.db
-  uv run python scripts/compare_rules_vs_ml.py jalrakshak.db
+  uv run --with scikit-learn python scripts/compare_rules_vs_ml.py jalrakshak.db
   ```
 - Only after `>= 40` real runs are stored may the optional **Decision Tree / Random Forest** comparison run using **Leave-One-Run-Out (LORO)** or stratified cross-validation, reporting variance honestly (Section 15.1).

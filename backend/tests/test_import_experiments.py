@@ -1,3 +1,6 @@
+import importlib.util
+import json
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -18,7 +21,7 @@ def test_template_example_row_is_skipped_never_imported(tmp_path: Path):
     assert skipped == 1
 
 
-def test_real_csv_import_feeds_compare_rules_vs_ml(tmp_path: Path):
+def test_real_csv_import_feeds_compare_rules_vs_ml(tmp_path: Path, capsys):
     csv_file = tmp_path / "real_runs.csv"
     rows = [
         "row_type,code,condition,run_number,upstream_cm,downstream_cm,discharge_lpm,recovery_time_s,road_wet,passive_result,active_result,ground_truth,notes"
@@ -45,7 +48,26 @@ def test_real_csv_import_feeds_compare_rules_vs_ml(tmp_path: Path):
     imported, skipped = import_csv(csv_file, db_path=db_file)
     assert imported == MIN_REAL_RUNS
     assert skipped == 1
-    assert compare_main(str(db_file)) == 0
+
+    conn = sqlite3.connect(db_file)
+    try:
+        db_rows = conn.execute("SELECT code, measured_values FROM experiments").fetchall()
+    finally:
+        conn.close()
+    assert len(db_rows) == MIN_REAL_RUNS
+    sample_mv = json.loads(db_rows[0][1])
+    assert set(sample_mv.keys()) == {"upstream_cm", "downstream_cm", "discharge_lpm", "recovery_time_s", "road_wet"}
+
+    capsys.readouterr()
+    rc = compare_main(str(db_file))
+    captured = capsys.readouterr().out
+    assert "ML comparison disabled" not in captured
+    if importlib.util.find_spec("sklearn") is None:
+        assert rc == 1
+        assert "scikit-learn not installed" in captured
+    else:
+        assert rc == 0
+        assert "Random Forest (LORO)" in captured
 
 
 def test_unlabelled_row_type_is_rejected(tmp_path: Path):
